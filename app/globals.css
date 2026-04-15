@@ -1,26 +1,261 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 98%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --border: 220 13% 85%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 38%;
+    --accent: 262 83% 58%;
+    --accent-secondary: 199 89% 48%;
+    color-scheme: light;
+
+    /* Light mode explicit utility vars */
+    --card-border: hsl(220 13% 85%);
+    --card-bg: hsl(0 0% 100% / 0.85);
+    --input-bg: hsl(220 13% 97%);
+    --input-border: hsl(220 13% 80%);
+  }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 6%;
+    --card-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --muted: 215 27.9% 10%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 262 83% 58%;
+    --accent-secondary: 199 89% 48%;
+    color-scheme: dark;
+
+    --card-border: hsl(215 27.9% 16.9% / 0.6);
+    --card-bg: hsl(224 71.4% 6% / 0.7);
+    --input-bg: hsl(210 20% 98% / 0.05);
+    --input-border: hsl(210 20% 98% / 0.1);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(262 83% 58% / 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(262 83% 58% / 0.5);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(262 83% 58% / 0.8);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(262 83% 58%), hsl(199 89% 48%), hsl(262 83% 68%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .text-gradient-static {
+    background: linear-gradient(135deg, hsl(262 83% 58%), hsl(199 89% 48%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Glass card — uses CSS variables so it adapts to light/dark */
+  .glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+  }
+
+  .glass-dark {
+    background: hsl(224 71.4% 6% / 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(215 27.9% 16.9% / 0.6);
+  }
+
+  /* Theme-aware card border (replaces border-white/10 / border-black/10) */
+  .card-border {
+    border-color: var(--card-border);
+  }
+
+  /* Theme-aware input */
+  .input-field {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: hsl(var(--foreground));
+  }
+
+  .input-field::placeholder {
+    color: hsl(var(--muted-foreground) / 0.6);
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: hsl(262 83% 58% / 0.6);
+    box-shadow: 0 0 0 1px hsl(262 83% 58% / 0.3);
+  }
+
+  .glow {
+    box-shadow: 0 0 40px hsl(262 83% 58% / 0.2), 0 0 80px hsl(262 83% 58% / 0.07);
+  }
+
+  .glow-hover:hover {
+    box-shadow: 0 0 40px hsl(262 83% 58% / 0.25), 0 0 80px hsl(262 83% 58% / 0.1);
+  }
+
+  .noise-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+    }
+  }
+
+  .container-custom {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-custom {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-custom {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Hero always stays dark — force white text inside it */
+  #home h1,
+  #home p,
+  #home span:not(.text-gradient):not(.text-violet-400):not(.text-emerald-400) {
+    color: inherit;
+  }
+
+  /* In light mode, hero section text must be white since bg is always dark */
+  :root #home {
+    color: hsl(210 20% 96%);
+  }
+
+  /* Skill / tech badge: theme-aware */
+  .tech-badge {
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+    border: 1px solid var(--card-border);
+  }
+
+  /* Footer light mode bg override */
+  :root footer {
+    background: hsl(220 13% 92% / 0.8);
+    border-top-color: hsl(220 13% 80%);
+  }
+
+  .dark footer {
+    background: hsl(224 71.4% 2% / 0.5);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(262 83% 58% / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(262 83% 58% / 0.6), 0 0 80px hsl(262 83% 58% / 0.2); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.pulse-glow-animation {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+@keyframes gradient-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-animated {
+  background: linear-gradient(-45deg, hsl(262 83% 10%), hsl(224 71.4% 4.1%), hsl(199 89% 8%), hsl(224 71.4% 4.1%));
+  background-size: 400% 400%;
+  animation: gradient-bg 15s ease infinite;
 }
